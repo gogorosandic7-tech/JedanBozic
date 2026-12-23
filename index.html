@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101a3c">
+<title>Jedan Božić</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffcf87' d='m16 3 4 8.700 9.500 1.100-7 6.500 1.900 9.400L16 24l-8.400 4.700 1.900-9.400-7-6.500 9.500-1.100z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Yeseva;src:url(f/y-x.woff2) format("woff2");unicode-range:U+0100-02BA;font-display:swap}
+@font-face{font-family:Yeseva;src:url(f/y.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(f/g-x.woff2) format("woff2");unicode-range:U+0100-02BA;font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(f/g.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#101a3c;color:#eef3fb;font-family:Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#lock{position:fixed;inset:0;z-index:60}#lock canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#lock form{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:min(82vw,340px);text-align:center;transition:opacity .7s,transform 1s cubic-bezier(.3,0,.2,1)}
+#lock h1{font-family:Yeseva,Georgia,serif;font-weight:400;font-size:clamp(46px,13.500vw,72px);line-height:1;margin-bottom:34px;text-shadow:0 2px 34px rgba(8,12,40,.7);white-space:nowrap}
+#lock label{display:block;font-size:16px;font-weight:500;margin-bottom:10px;text-shadow:0 1px 12px #0b1430}
+#lock .f{position:relative}#lock input{width:100%;height:58px;border-radius:29px;border:1.5px solid rgba(255,255,255,.6);background:rgba(14,22,56,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 19px Figtree,system-ui,sans-serif;text-align:center;padding:0 54px;outline:0;letter-spacing:.02em}#lock input:focus{border-color:#ffcf87;box-shadow:0 0 0 4px rgba(255,207,135,.22)}
+#lock .eye{position:absolute;right:7px;top:7px;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}.eye svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round}
+#lock .go{margin-top:14px;width:100%;height:58px;border:0;border-radius:29px;background:linear-gradient(#fff,#ffe2b4);color:#5a1626;font:700 18px Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 40px rgba(255,180,90,.35);transition:transform .2s}#lock .go:active{transform:scale(.97)}#lock button:focus-visible{outline:2px solid #ffcf87;outline-offset:3px}
+#lock p{min-height:3em;margin-top:18px;font-size:16px;line-height:1.45;text-shadow:0 1px 12px #0b1430}
+#lock.bad .f{animation:bad .45s}@keyframes bad{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#lock.busy form{pointer-events:none}#lock.open form{opacity:0;transform:translate(-50%,-60%) scale(1.06)}#lock.open{pointer-events:none}
+</style>
+</head>
+<body>
+<div id="lock"><canvas></canvas>
+<form autocomplete="off"><h1>Jedan Božić</h1><label for="pw">Lozinka</label><div class="f"><input id="pw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go"><button class="eye" type="button" aria-label="Prikaži lozinku"><svg viewBox="0 0 24 24"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button class="go">Otvori</button><p role="status">Najljepše je navečer, sa zvukom.</p></form></div>
+<noscript>Za ovu stranicu uključi JavaScript.</noscript>
+<script>
+(()=>{
+const L=document.getElementById('lock'),C=L.querySelector('canvas'),x=C.getContext('2d'),F=L.querySelector('form'),I=F.querySelector('input'),M=F.querySelector('p'),B=F.querySelector('.go');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,D,ice,ix,bg,sn=[],lights=[],open=0,run=1,t0=performance.now();
+const R=(a,b)=>a+Math.random()*(b-a);
+function fern(X,Y,a,l,w,d){if(l<5||d>5)return;const n=Math.ceil(l/7);let px=X,py=Y;for(let i=1;i<=n;i++){const k=i/n;a+=R(-.05,.05);const qx=px+Math.cos(a)*l/n,qy=py+Math.sin(a)*l/n;ix.strokeStyle='rgba(236,244,255,'+(.5*(1-k*.6))+')';ix.lineWidth=Math.max(.5,w*(1-k*.8));ix.beginPath();ix.moveTo(px,py);ix.lineTo(qx,qy);ix.stroke();if(d<4&&i%(d?2:1)==0)for(const s of[-1,1])fern(qx,qy,a+s*1.02,l*(1-k)*.42+4,w*.55,d+1);px=qx;py=qy}}
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;C.width=W*D;C.height=H*D;ice=document.createElement('canvas');ice.width=W*D;ice.height=H*D;ix=ice.getContext('2d');ix.scale(D,D);ix.lineCap='round';
+ const g=ix.createRadialGradient(W/2,H*.47,Math.min(W,H)*.2,W/2,H*.47,Math.hypot(W,H)*.56);g.addColorStop(0,'rgba(205,222,255,.03)');g.addColorStop(.5,'rgba(205,222,255,.2)');g.addColorStop(1,'rgba(232,241,255,.72)');ix.fillStyle=g;ix.fillRect(0,0,W,H);
+ const per=2*(W+H),n=Math.round(per/46);for(let i=0;i<n;i++){let p=i/n*per+R(-14,14),X,Y,a;if(p<W){X=p;Y=-4;a=1.57}else if(p<W+H){X=W+4;Y=p-W;a=3.14}else if(p<2*W+H){X=2*W+H-p;Y=H+4;a=-1.57}else{X=-4;Y=per-p;a=0}fern(X,Y,a+R(-.5,.5),R(.12,.3)*Math.min(W,H*.8)*(Y<9||Y>H-9?1.25:.75),R(1.4,2.6),0)}
+ for(let i=0;i<W*H/900;i++){ix.fillStyle='rgba(255,255,255,'+R(.04,.3)+')';ix.fillRect(R(0,W),R(0,H),1,1)}
+ lights=[];for(let i=0;i<46;i++){const u=Math.pow(Math.random(),.8),y=H*.24+u*H*.56;lights.push([W/2+R(-1,1)*Math.min(W*.5,260)*u,y,R(5,17)*(H/800),['255,186,96','255,120,110','255,220,160','255,150,180','130,220,190'][i%5],R(0,6)])}
+ sn=[];for(let i=0;i<Math.min(130,W*H/5200);i++)sn.push([R(0,W),R(0,H),R(.8,2.8),R(12,42),R(0,6)])}
+function draw(now){if(!run)return;const t=(now-t0)/1000;x.setTransform(D,0,0,D,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a1130');g.addColorStop(.55,'#24295f');g.addColorStop(1,'#5b3c66');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const w=x.createRadialGradient(W/2,H*.56,10,W/2,H*.56,Math.min(W*.95,560));w.addColorStop(0,'rgba(255,170,90,.5)');w.addColorStop(1,'rgba(255,140,90,0)');x.fillStyle=w;x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';for(const[a,b,r,c,p]of lights){const o=.16+.13*Math.sin(t*1.3+p);x.fillStyle='rgba('+c+','+o+')';x.beginPath();x.arc(a,b,r,0,7);x.fill();x.strokeStyle='rgba('+c+','+o*.9+')';x.lineWidth=1;x.stroke()}x.globalCompositeOperation='source-over';
+ for(const s of sn){const y=(s[1]+t*s[3])%(H+10)-5,X=s[0]+Math.sin(t*.6+s[4])*14;x.fillStyle='rgba(255,255,255,'+(.25+s[2]*.2)+')';x.beginPath();x.arc(X,y,s[2],0,7);x.fill()}
+ x.drawImage(ice,0,0,W,H);
+ if(open){const k=Math.min(1,(now-open)/(calm?600:1900)),e=k*k*(3-2*k),r=e*Math.hypot(W,H)*.72;x.globalCompositeOperation='destination-out';for(const[m,a]of[[1.16,.35],[1.07,.5],[1,1]]){x.fillStyle='rgba(0,0,0,'+a+')';x.beginPath();for(let i=0;i<=90;i++){const q=i/90*6.2832,rr=r*m*(1+.05*Math.sin(q*5+t)+.035*Math.sin(q*11-t*2)+.02*Math.sin(q*23));x.lineTo(W/2+Math.cos(q)*rr,H*.5+Math.sin(q)*rr)}x.fill()}if(k>=1){run=0;L.remove();return}}
+ requestAnimationFrame(draw)}
+addEventListener('resize',()=>{if(run&&(innerWidth!==W||Math.abs(innerHeight-H)>180))size()});C.addEventListener('pointermove',e=>{if(open)return;ix.save();ix.globalCompositeOperation='destination-out';const g=ix.createRadialGradient(e.clientX,e.clientY,2,e.clientX,e.clientY,30);g.addColorStop(0,'rgba(0,0,0,.4)');g.addColorStop(1,'rgba(0,0,0,0)');ix.fillStyle=g;ix.fillRect(e.clientX-30,e.clientY-30,60,60);ix.restore()});
+size();requestAnimationFrame(draw);
+F.querySelector('.eye').onclick=()=>{I.type=I.type==='password'?'text':'password';I.focus()};
+const get=n=>fetch('v/'+n).then(r=>{if(!r.ok)throw Error('net');return r.arrayBuffer()});let meta=fetch('v/k.json').then(r=>r.json()),app=get('a.bin');meta.catch(()=>{});app.catch(()=>{});
+const dec=async(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));let tries=0;
+F.onsubmit=async e=>{e.preventDefault();if(L.classList.contains('busy'))return;const p=I.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/\s+/g,'');if(!p){I.focus();return}
+ try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!window.__ac){window.__ac=new A()}window.__ac&&window.__ac.resume()}catch(_){}
+ L.classList.add('busy');B.textContent='Otključavam…';M.textContent='';
+ try{let m,a;try{m=await meta;a=await app}catch(_){meta=fetch('v/k.json').then(r=>r.json());app=get('a.bin');m=await meta;a=await app}
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(m.s),c=>c.charCodeAt(0)),iterations:m.i},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let raw;try{raw=await dec(key,a)}catch(_){throw Error('pw')}
+  const o=JSON.parse(new TextDecoder().decode(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()));I.blur();B.textContent='Evo…';
+  const st=document.createElement('style');st.textContent=o.css;document.head.append(st);(0,eval)(o.js);await JB.start({content:o.content,asset:async n=>dec(key,await get(o.map[n])),resume:()=>{L.classList.add('open');open=performance.now()}})
+ }catch(err){L.classList.remove('busy');B.textContent='Otvori';if(err.message==='pw'){tries++;M.textContent=tries>2?'Još nije ta. Pazi na velika i mala slova.':'To nije ta lozinka. Probaj opet.';L.classList.add('bad');setTimeout(()=>L.classList.remove('bad'),500);I.select()}else if(err.message==='net'||err instanceof TypeError&&!window.JB){M.textContent='Veza je spora ili prekinuta. Provjeri internet i probaj opet.'}else{console.error(err);if(run)M.textContent='Ovaj preglednik ne može prikazati stranicu. Probaj u Chromeu ili Safariju.'}}}
+})();
+</script>
+</body>
+</html>
